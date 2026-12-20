@@ -49,15 +49,16 @@ pipeline {
                 sh 'docker build -t $IMAGE .' 
             } 
         } 
-        stage('Deploy') { 
-            steps { 
-                sh ''' 
-                    docker rm -f $APP_NAME || true 
-                    docker run -d --name $APP_NAME -p 8081:8080 \ 
-                      -e REG_NO=$REG_NO -e BUILD_NO=$BUILD_NUMBER $IMAGE 
-                ''' 
-            } 
-        } 
+
+stage('Deploy') {
+    steps {
+        sh '''
+            docker rm -f $APP_NAME || true
+            docker run -d --name $APP_NAME -p 8081:8080 -e REG_NO=$REG_NO -e BUILD_NO=$BUILD_NUMBER $IMAGE
+        '''
+    }
+}
+
         stage('Smoke Test') { 
             steps { 
                 sh ''' 
